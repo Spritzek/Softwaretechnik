@@ -10,7 +10,12 @@ void Customer::init() {
     _address.country  = "Deutschland";
 }
 
-void Customer::setAddress(string street, uint number, string postcode, string city, string country) {
+void Customer::setAddress(
+    const string street,
+    const uint   number,
+    const string postcode,
+    const string city,
+    const string country) {
     _address.street     = street;
     _address.number     = number;
     _address.postcode   = postcode;

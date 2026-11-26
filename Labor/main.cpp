@@ -19,12 +19,24 @@ int main() {
 
     Customer* aPerson = new VCustomer();
 
+    /*
+     * Um das Contract-Checking abzuschalten muss nur
+     * "new VCustomer()" zu "new Customer()" geändert werden.
+     * Dadurch sind alle Funktionen weiterhin gegeben,
+     * jedoch fallen die acht Asserts() weg.
+     * Zählt man alle Asserts und die Logik zusammen,
+     * so entfallen knapp 30 Zeilen Code.
+     *
+     * Objekt ohne Contract-Checking
+     * Customer* bPerson = new Customer();
+     */
+
     aPerson->setName("Joe");
     aPerson->setSurname("Bloggs");
-    aPerson->setDob(12, JUL, 1988);
+    aPerson->setDob(32, JUL, 1988);
     aPerson->setAddress(
         "Hauptstraße",      // street
-        21,                   // number
+        21,                 // number
         "45220",            // postcode
         "Klein Bollersen",  // city
         "Deutschland"       // country
@@ -32,9 +44,7 @@ int main() {
 
     print(aPerson);
 
-    // --- Speicher freigeben ---
     delete aPerson;
-    // --------------------------
 
     return 0;
 }

@@ -2,6 +2,9 @@
 // Deklaration der Person-Klasse
 
 #pragma once
+#include <iostream>
+#include <ostream>
+
 #include "defs.h"
 #include <string>
 using namespace std;
@@ -14,24 +17,26 @@ class Person {
 public:
     /*
      * Virtueller Destruktor: Dadurch wird Person zu einer polymorphen Klasse.
-     * Das ist Voraussetzung für dynamic_cast<const Customer*> in print(),
-     * da dynamic_cast zur Laufzeit den tatsächlichen Typ prüfen muss (RTTI).
-     * Außerdem wird so beim Löschen eines Customers über einen Person-Zeiger
-     * auch der Customer-Destruktor korrekt aufgerufen.
+     * Das ist Voraussetzung für die die Overrides in der VCustomer Klasse.
      */
-    virtual ~Person() = default;
-    /*
-     * Hinweis zu const bei den Abruf-Funktionen:
-     * Das const hinter der Funktion garantiert, dass sie das Objekt nicht verändert.
-     * Nur solche Funktionen dürfen auf einem const-Objekt bzw. über eine
-     * const-Referenz aufgerufen werden, wie in print(const Person& p).
-     * Die Setter bleiben ohne const, da sie das Objekt verändern.
-     */
+    virtual ~Person() {
+        cout << _name << endl;
+    };
 
     virtual void init();
 
     //Funktion zum Setzen des Vornamens
     virtual void setName(string name);
+
+    /*
+     * Hinweis zu [[nodiscard]]: Attribut kennzeichnet,
+     * dass es nur Sinn ergibt, die Methode aufzurufen,
+     * wenn der Return-Value auch angenommen wird.
+     * Eine Methode aufzurufen ohne den Return-Value
+     * anzunehmen, ist ein Programming-Error.
+     *
+     * https://stackoverflow.com/a/76489653/33311276
+     */
 
     // Funktion zum Abrufen des Vornamens
     [[nodiscard]] string name() const;

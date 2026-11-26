@@ -7,9 +7,8 @@
 #include <string>
 
 class Customer: public Person {
-private:
-    Address         _address;
-    unsigned int    _id;
+Address         _address = {};
+unsigned int    _id = 0;
 public:
 
     void init() override;
@@ -23,11 +22,11 @@ public:
     );
 
     // Funktion zum Abrufen der Adresse
-    Address address() const;
+    [[nodiscard]] Address address() const;
 
     // Funktion zum Setzen der ID
     void setId(uint id);
 
     // Funktion zum Abrufen der ID
-    uint id() const;
+    [[nodiscard]] uint id() const;
 };

@@ -28,7 +28,7 @@ string Person::surname() const {
     return _surname;
 }
 
-void Person::setDob(const uint day, const MONTH month, const int year) {
+void Person::setDob(const unsigned int day, const MONTH month, const int year) {
     _dob.day    = day; // NOLINT(*-narrowing-conversions)
     _dob.month  = month;
     _dob.year   = year;
